@@ -14,6 +14,10 @@ This bundle includes the static frontend and an Express backend that now uses Su
   - macOS/Linux: run `./scripts/make_bundle.sh` (optional zip filename as first argument).
 - If you prefer the manual command, you can also run `git archive --format=zip -o crm_callcenter_bundle.zip HEAD`.
 - After creating the zip, unzip it, create your `.env` from `.env.example`, then run `run_project.bat` (Windows) or follow the manual start steps below.
+- If your hosting provider rejects pushes with “Binary files are not supported,” remove generated archives before committing:
+  - Linux/macOS: `bash scripts/clean_binaries.sh`
+  - Windows: run `scripts\clean_binaries.bat`
+  - Then run `git status` to confirm the zip (or other binaries) are gone and retry the push.
 
 ## Manual start (any OS)
 1. Copy `.env.example` to `.env` and fill in `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `JWT_SECRET`.

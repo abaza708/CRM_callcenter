@@ -3,6 +3,8 @@ To avoid binary files in git, the bundle zip is generated locally instead of com
   ./scripts/make_bundle.sh (macOS/Linux, optional zip filename as first argument)
   git archive --format=zip -o crm_callcenter_bundle.zip HEAD
 
+If your host rejects pushes that contain binaries, delete generated archives first with `scripts/clean_binaries.bat` (Windows) or `bash scripts/clean_binaries.sh` (macOS/Linux), then check `git status`.
+
 The generated zip will include the frontend HTML files, Supabase-backed Express server, route handlers, middleware, and configuration (excluding `node_modules`). Install dependencies with `bun install` (or `npm install`) before running the backend.
 
 Use run_project.bat on Windows to install dependencies with Bun when available (npm fallback), launch the backend on port 4000 (`bun dev` or `node server.js`), and open the frontend in your default browser. See README.md for Supabase setup, quick-start steps, and bundle download notes.

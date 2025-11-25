@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "bun --watch server.js"
+    "dev": "bun --watch server.js",
+    "clean:binaries": "bash scripts/clean_binaries.sh"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.4",
