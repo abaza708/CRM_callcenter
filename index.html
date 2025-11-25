@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOOD TEAM CRM - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .aurora-bg {
+            background: linear-gradient(-45deg, #1e293b, #3b82f6, #1e40af, #3730a3);
+            background-size: 400% 400%;
+            animation: aurora 15s ease infinite;
+        }
+        @keyframes aurora {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes pulse-glow {
+            from { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+            to { box-shadow: 0 0 30px rgba(59, 130, 246, 0.6); }
+        }
+    </style>
+</head>
+<body class="aurora-bg min-h-screen flex items-center justify-center overflow-hidden">
+    
+    <!-- Animated Background Elements -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="floating-animation absolute top-20 left-10 w-32 h-32 bg-white/5 rounded-full"></div>
+        <div class="floating-animation absolute bottom-20 right-10 w-24 h-24 bg-blue-400/10 rounded-full" style="animation-delay: -2s;"></div>
+        <div class="floating-animation absolute top-1/2 left-1/4 w-16 h-16 bg-indigo-400/15 rounded-full" style="animation-delay: -4s;"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-4">
+        
+        <!-- Logo and Brand Section -->
+        <div class="text-center mb-12">
+            <div class="inline-block mb-6">
+                <img src="resources/good-team-logo.png" alt="GOOD TEAM CRM" class="w-24 h-24 mx-auto rounded-full shadow-2xl pulse-glow">
+            </div>
+            <h1 class="text-5xl font-bold text-white mb-4">
+                <span id="typed-text"></span>
+            </h1>
+            <p class="text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed">
+                Comprehensive Call Center Management System
+            </p>
+        </div>
+
+        <!-- Login Form Container -->
+        <div class="glass-effect rounded-3xl p-8 max-w-md mx-auto shadow-2xl">
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="space-y-6">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-semibold text-white mb-2">Welcome Back</h2>
+                    <p class="text-blue-200">Sign in to your account</p>
+                </div>
+
+                <form id="authForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-blue-100 mb-2">Email Address</label>
+                        <input type="email" id="email" required 
+                               class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-300"
+                               placeholder="Enter your email">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-blue-100 mb-2">Password</label>
+                        <input type="password" id="password" required 
+                               class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-300"
+                               placeholder="Enter your password">
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="rounded border-white/20 bg-white/10 text-blue-400 focus:ring-blue-400">
+                            <span class="ml-2 text-sm text-blue-200">Remember me</span>
+                        </label>
+                        <a href="#" class="text-sm text-blue-300 hover:text-blue-200 transition-colors">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" id="loginBtn"
+                            class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        <span id="btnText">Sign In</span>
+                        <span id="btnLoading" class="hidden">Processing...</span>
+                    </button>
+                </form>
+
+                <!-- Demo Accounts -->
+                <div class="mt-8 pt-6 border-t border-white/20">
+                    <p class="text-sm text-blue-200 text-center mb-4">Demo Accounts</p>
+                    <div class="grid grid-cols-1 gap-2 text-xs">
+                        <div class="bg-white/5 rounded-lg p-3">
+                            <p class="text-white font-medium">Admin: admin@goodteam.com / admin123</p>
+                        </div>
+                        <div class="bg-white/5 rounded-lg p-3">
+                            <p class="text-white font-medium">TTC Operator: ttc@goodteam.com / ttc123</p>
+                        </div>
+                        <div class="bg-white/5 rounded-lg p-3">
+                            <p class="text-white font-medium">Call Center: call@goodteam.com / call123</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Preview (Hidden initially) -->
+            <div id="dashboardPreview" class="hidden">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-semibold text-white mb-2">Dashboard Preview</h2>
+                    <p class="text-blue-200">Role-based access control</p>
+                </div>
+                
+                <div class="grid grid-cols-1 gap-4">
+                    <div class="bg-white/10 rounded-xl p-4 text-center">
+                        <div class="w-12 h-12 bg-blue-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+                            <span class="text-white font-bold">A</span>
+                        </div>
+                        <h3 class="text-white font-semibold">Admin Dashboard</h3>
+                        <p class="text-blue-200 text-sm mt-1">Full system management</p>
+                    </div>
+                    
+                    <div class="bg-white/10 rounded-xl p-4 text-center">
+                        <div class="w-12 h-12 bg-green-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+                            <span class="text-white font-bold">T</span>
+                        </div>
+                        <h3 class="text-white font-semibold">TTC Operator</h3>
+                        <p class="text-blue-200 text-sm mt-1">Lead management</p>
+                    </div>
+                    
+                    <div class="bg-white/10 rounded-xl p-4 text-center">
+                        <div class="w-12 h-12 bg-purple-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+                            <span class="text-white font-bold">C</span>
+                        </div>
+                        <h3 class="text-white font-semibold">Call Center</h3>
+                        <p class="text-blue-200 text-sm mt-1">Call processing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-8">
+            <p class="text-blue-200 text-sm">
+                © 2024 GOOD TEAM CRM. Professional call center management system.
+            </p>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="fixed top-4 right-4 bg-white text-gray-800 px-6 py-4 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 z-50">
+        <div class="flex items-center">
+            <div id="notificationIcon" class="w-6 h-6 mr-3"></div>
+            <div>
+                <p id="notificationTitle" class="font-semibold"></p>
+                <p id="notificationMessage" class="text-sm text-gray-600"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Initialize typed text animation
+        document.addEventListener('DOMContentLoaded', function() {
+            new Typed('#typed-text', {
+                strings: ['GOOD TEAM CRM', 'Call Center Management', 'Professional System'],
+                typeSpeed: 80,
+                backSpeed: 50,
+                backDelay: 2000,
+                loop: true,
+                showCursor: true,
+                cursorChar: '|'
+            });
+
+            // Animate form entrance
+            anime({
+                targets: '.glass-effect',
+                opacity: [0, 1],
+                translateY: [50, 0],
+                duration: 1000,
+                easing: 'easeOutQuart',
+                delay: 500
+            });
+        });
+    </script>
+</body>
+</html>
