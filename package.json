@@ -1,0 +1,18 @@
+{
+  "name": "crm-callcenter-backend",
+  "version": "1.1.0",
+  "description": "Express backend for CRM Call Center using Supabase storage.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "bun --watch server.js",
+    "clean:binaries": "bash scripts/clean_binaries.sh"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
